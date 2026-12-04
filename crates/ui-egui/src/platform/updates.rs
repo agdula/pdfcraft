@@ -8,9 +8,11 @@ use crate::PdfCraftApp;
 
 /// Compatibility hook for embedders and offline regression tests. Never called.
 #[cfg(not(target_arch = "wasm32"))]
-pub type UpdateSource = craft_update::updater::CheckSource;
+pub type UpdateSource = craft::update::updater::CheckSource;
 
 impl PdfCraftApp {
+    pub(crate) fn update_logic(&mut self, _ctx: &egui::Context) {}
+
     #[cfg(not(target_arch = "wasm32"))]
     pub fn start_pending_update(&mut self) {}
 
