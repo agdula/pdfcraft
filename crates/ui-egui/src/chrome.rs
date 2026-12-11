@@ -114,7 +114,6 @@ fn title_bar(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
     };
     // The button names the choice it shows; a click steps to the next one.
     let theme_label = format!("{}: {theme_label}", tl!("Display theme"));
-    let embedded = app.embedded;
     let out = TitleBar::new()
         .trailing(|ui, _| {
             IconButton::command(IconId::new("circle-help"), "help.shortcuts").show(ui);
