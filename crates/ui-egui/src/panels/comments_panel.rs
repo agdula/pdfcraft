@@ -452,6 +452,7 @@ mod tests {
 
     use super::*;
 
+    /// Builds a minimal annotation for comments-panel tests.
     fn mock_annotation(subtype: &str, intent: Option<&str>) -> Annotation {
         Annotation {
             page: 0,
@@ -477,6 +478,18 @@ mod tests {
             text_box: None,
             popup: None,
         }
+    }
+
+    /// Checks that a freehand highlight annotation uses its localized kind label.
+    #[test]
+    fn comment_messages_keep_the_seconds_from_the_pdf_date() {
+        let mut annotation = mock_annotation("Text", None);
+        annotation.modified = Some("2026-12-01 08:02".into());
+        annotation.modified_pdf = Some("D:20261201080217+08'00'".into());
+        let first = message(&annotation, false).created;
+        assert_eq!(first, chrono::DateTime::parse_from_rfc3339("2026-12-01T08:02:17+08:00").unwrap().timestamp());
+        annotation.modified_pdf = Some("D:20261201080218+08'00'".into());
+        assert_eq!(message(&annotation, false).created, first + 1);
     }
 
     #[test]

@@ -52,7 +52,7 @@ fn add_text_with_custom_unicode_font_succeeds_and_roundtrips() {
     // Greek text containing phi (U+03C6) reported in issue #4978 ("γραφή").
     let greek_text = "γραφή (Greek text with φ)";
 
-    // The default path draws Greek with bundled Inter; an explicit custom font still keeps its resource.
+    // The default path draws Greek with bundled Inter (#9016); an explicit custom font still keeps its resource.
     let standard_attempt = AddedText { rect: [40.0, 195.0, 240.0, 220.0], text: greek_text.to_string(), ..Default::default() };
     assert_eq!(pdfcraft_engine::first_undrawable(&standard_attempt), None, "the default font draws Greek with bundled Inter");
 
