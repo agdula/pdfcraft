@@ -1358,7 +1358,7 @@ fn printer_catalog_choices_do_not_leak_and_saved_forms_wait_for_their_printer() 
     h.state_mut()
         .print_draft
         .setups
-        .push(("Printer B".into(), PrinterSetup { paper: "B form".into(), size: SizeMode::Fit, custom_scale: 100.0, duplex: None }));
+        .push(("Printer B".into(), PrinterSetup { paper: "B form".into(), size: SizeMode::Fit, custom_scale: 100.0, duplex: None, reverse: false }));
     h.state_mut().print_draft.driver_settings_error = Some("A driver error".into());
     h.pick(Some("Printer B"));
     assert_ne!(h.state().print_draft.paper_name(), "A form");
@@ -1387,7 +1387,7 @@ fn printer_catalog_choices_do_not_leak_and_saved_forms_wait_for_their_printer() 
     h.state_mut()
         .print_draft
         .setups
-        .push(("Printer B".into(), PrinterSetup { paper: "B form".into(), size: SizeMode::Fit, custom_scale: 100.0, duplex: None }));
+        .push(("Printer B".into(), PrinterSetup { paper: "B form".into(), size: SizeMode::Fit, custom_scale: 100.0, duplex: None, reverse: false }));
     h.pick(Some("Printer B"));
     h.set("paper", json!("A4"));
     h.settle();
