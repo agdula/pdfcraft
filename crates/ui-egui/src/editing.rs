@@ -1572,6 +1572,22 @@ mod revert_draft_tests {
     }
 
     #[test]
+    fn refused_queued_canvas_text_is_restored_before_saving() {
+        let mut app = app();
+        let index = app.active.unwrap();
+        let added = app.session.get(app.views[index].id).unwrap().added().to_vec();
+        let content = &mut app.views[index].session.content;
+        content.draft = Some(crate::TextDraft::new(999, None, [20.0, 200.0, 220.0, 220.0], "Keep my typing".into(), Default::default()));
+        let edit = content.queue_draft(&added).unwrap();
+        app.views[index].session.pending_edit = Some(edit);
+        assert!(!app.apply_queued_edit(&egui::Context::default(), index));
+        let content = &app.views[index].session.content;
+        assert_eq!(content.draft.as_ref().unwrap().text, "Keep my typing");
+        assert!(content.queued.is_none());
+        assert!(app.session.get(app.views[index].id).unwrap().added().is_empty());
+    }
+
+    #[test]
     fn control_quit_prompts_for_uncommitted_typing_and_cancel_retains_it() {
         for queued in [false, true] {
             let mut app = app();
