@@ -274,7 +274,6 @@ mod tests {
             Wake::none(),
             craft::platform::clipboard::Clipboard::new(craft::platform::clipboard::SystemClipboard::new()),
             None,
-            None,
             FileIntake::new(Wake::none()).0,
             FileWatch::new(Wake::none()).inline(),
         );

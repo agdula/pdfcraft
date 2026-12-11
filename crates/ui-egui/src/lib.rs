@@ -9,15 +9,6 @@
 // The settings object in `persist` is one `json!` literal past the default limit of 128.
 #![recursion_limit = "256"]
 
-/// PdfCraft as craft-update knows it, with its 128 px icon and accent colour: the update
-/// prompt shows both, and an AppImage's menu entry gets the icon.
-#[cfg(not(target_arch = "wasm32"))]
-pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
-    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.pdfcraft.png")),
-    accent: Some([0xb7, 0x02, 0x28]),
-    ..craft::update::suite::PDFCRAFT
-};
-
 /// PdfCraft as the framework's services know it (the host, About, recovery).
 pub const APP_INFO: craft::host::AppInfo = craft::host::AppInfo { id: "pdfcraft", name: "PdfCraft", version: env!("CARGO_PKG_VERSION") };
 
@@ -72,8 +63,6 @@ pub mod viewer_prefs;
 use pdfcraft_engine::{DocId, Session};
 
 pub use app::AppServices;
-#[cfg(not(target_arch = "wasm32"))]
-pub use app::UpdateSource;
 pub use canvas::DocView;
 
 /// Smallest window the shell is laid out for, in egui points (logical pixels, so the OS scale

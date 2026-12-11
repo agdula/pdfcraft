@@ -61,7 +61,7 @@ skrifa = "0.44"
 # (`dialogs`) sit on rfd's blocking panels and threads, so they are native too; the web saves through the
 # platform's BrowserFiles (`editing/save.rs`).
 # Agents in the open window (`agents.rs`): the ArtCraft Launcher's switch, the link host and the Agents page.
-craft = { workspace = true, features = ["update", "platform-clipboard-system", "dialogs", "automation-agents", "control-agents"] }
+craft = { workspace = true, features = ["platform-clipboard-system", "dialogs", "automation-agents", "control-agents"] }
 # Control-channel tokens.
 getrandom = "0.4"
 # Create ▸ Clipboard (images; already in the tree through egui-winit).
@@ -121,7 +121,6 @@ xattr = "1.6"
 [target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
 # `Updater::ready_for_tests` (through the facade): an updater whose update has installed, for the
 # Restart to Update screen tests.
-craft-update = { workspace = true, features = ["screen-testing"] }
 
 [target.'cfg(target_os = "linux")'.dev-dependencies]
 tempfile = "3.27"

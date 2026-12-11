@@ -99,14 +99,8 @@ pub(crate) fn test_app() -> PdfCraftApp {
     use craft::platform::watch::FileWatch;
     let host = Host::builder(AppInfo { id: "pdfcraft", name: "PdfCraft", version: "0" }).jobs(std::sync::Arc::new(InlineJobs)).build();
     let clipboard = Clipboard::new(SystemClipboard::new());
-    let services = pdfcraft_ui_egui::AppServices::new(
-        Wake::none(),
-        clipboard,
-        None,
-        None,
-        FileIntake::new(Wake::none()).0,
-        FileWatch::new(Wake::none()).inline(),
-    );
+    let services =
+        pdfcraft_ui_egui::AppServices::new(Wake::none(), clipboard, None, FileIntake::new(Wake::none()).0, FileWatch::new(Wake::none()).inline());
     PdfCraftApp::with_host(std::sync::Arc::new(host), services)
 }
 
