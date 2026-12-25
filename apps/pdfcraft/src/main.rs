@@ -59,6 +59,8 @@ mod startup;
 mod window_frame;
 #[cfg(target_os = "windows")]
 mod window_placement;
+#[cfg(target_os = "windows")]
+mod window_raise;
 #[cfg(test)]
 #[path = "windows_manifest.rs"]
 mod windows_manifest;
@@ -482,8 +484,8 @@ fn main() -> eframe::Result {
             // Old or unusual GPUs and drivers (#461, #435, #392) can't give wgpu a device; OpenGL
             // usually still works there, so that's better than quitting.
             log::error!("the GPU renderer (wgpu) didn't start: {e}. Starting with OpenGL instead; set PDFCRAFT_RENDERER=gl to skip wgpu.");
-            startup_stage(startup_time, "retrying with OpenGL");
             (launch.frame, launch.requires_native_frame) = frame_for(eframe::Renderer::Glow);
+            startup_stage(startup_time, "retrying with OpenGL");
             eframe::run_native(
                 app_title(),
                 native_options(launch.integrated(), eframe::Renderer::Glow),
@@ -793,6 +795,9 @@ fn app_creator<'a>(
                 app.window_frame = window_frame::guard(window);
             }
             set_taskbar_icon(window);
+            // Files from another launch bring the window forward without the Left Alt press
+            // winit's focus sends to the whole system (#10340).
+            app.raise_window = window_raise::raiser(window);
         }
         app.printer_source = Some(pdfcraft_ui_egui::system_printers());
         app.two_sided_source = Some(pdfcraft_ui_egui::system_two_sided());
