@@ -174,7 +174,6 @@ fn a_software_renderer_is_shown_to_the_user() {
     }
 }
 
-
 #[test]
 fn gpu_setup_avoids_vulkan_and_stretched_resizes_on_windows_and_prefers_low_power() {
     let mut native = eframe::NativeOptions::default();
@@ -560,6 +559,19 @@ fn the_desktop_entry_names_the_window_class() {
     let entry = include_str!("../../../packaging/linux/ai.storyteller.pdfcraft.desktop");
     let class = entry.lines().find_map(|line| line.strip_prefix("StartupWMClass="));
     assert_eq!(class, Some(super::APP_ID));
+}
+
+/// The file manager's "Combine files" entry (#585): a desktop action that hands the selected
+/// files to `--combine`, URIs and all (`%U`, as the main entry).
+#[test]
+fn the_desktop_entry_offers_combine_files() {
+    let entry = include_str!("../../../packaging/linux/ai.storyteller.pdfcraft.desktop");
+    let actions = entry.lines().find_map(|line| line.strip_prefix("Actions=")).unwrap_or_default();
+    assert!(actions.split(';').any(|a| a == "Combine"), "Actions={actions}");
+    let section = entry.split("[Desktop Action Combine]").nth(1).expect("a [Desktop Action Combine] group");
+    let section = section.split("\n[").next().unwrap_or_default();
+    assert!(section.lines().any(|line| line.starts_with("Name=")), "{section}");
+    assert_eq!(section.lines().find_map(|line| line.strip_prefix("Exec=")), Some("pdfcraft --combine %U"));
 }
 
 /// Both flatpak manifests build with the craft-i18n commit `craft-i18n.rev` pins: CI and
